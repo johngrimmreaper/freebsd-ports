@@ -5,6 +5,7 @@ PORTREVISION=	2
 CPPFLAGS+=	-I${LOCALBASE}/lmdb0/include
 LDFLAGS+=	-L${LOCALBASE}/lmdb0/lib
 CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
+CONFIGURE_ENV+=	KSH93_CFLAGS=""
 .if !defined(MASTERDIR)
 PKGNAMESUFFIX=	-devel
 .endif
