@@ -1,10 +1,10 @@
 PORTNAME=	cde
 PORTVERSION=	${COMMIT_DATE}
 CATEGORIES=	x11
-PORTREVISION=	2
 CPPFLAGS+=	-I${LOCALBASE}/lmdb0/include
 LDFLAGS+=	-L${LOCALBASE}/lmdb0/lib
 CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
+CONFIGURE_ENV+=	KSH93_CFLAGS=""
 .if !defined(MASTERDIR)
 PKGNAMESUFFIX=	-devel
 .endif
@@ -14,10 +14,10 @@ COMMENT=	Common Desktop Environment
 WWW=		https://sourceforge.net/p/cdesktopenv/wiki/Home/
 
 USE_GITHUB=	yes
-GH_ACCOUNT=	cschuber
-GH_PROJECT=	cdesktopenv-code
-GH_TAGNAME=	ea25e781a
-COMMIT_DATE=	2026.10.24
+GH_ACCOUNT=	jontrulson
+GH_PROJECT=	cdesktopenv
+GH_TAGNAME=	05cd27e1cf6f71e77600cba2b3b11c6087bd0c31
+COMMIT_DATE=	2026.12.02
 
 LICENSE=	LGPL21
 
