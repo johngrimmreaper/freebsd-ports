@@ -5,6 +5,7 @@ PORTREVISION=	2
 CPPFLAGS+=	-I${LOCALBASE}/lmdb0/include
 LDFLAGS+=	-L${LOCALBASE}/lmdb0/lib
 CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
+CONFIGURE_ENV+=	KSH93_CFLAGS=""
 .if !defined(MASTERDIR)
 PKGNAMESUFFIX=	-devel
 .endif
@@ -86,6 +87,11 @@ pre-configure:
 	@cd ${WRKSRC} && ./autogen.sh
 
 post-patch:
+# Older snapshots lack upstream KSH93_CFLAGS support (CDE MR 161).
+	@if ! ${GREP} -q KSH93_CFLAGS ${WRKSRC}/configure.ac; then \
+	    ${REINPLACE_CMD} -e 's|$$(CFLAGS) $$(KSH93_SHOPTS)|$$(KSH93_SHOPTS)|' \
+	        ${WRKSRC}/programs/dtksh/Makefile.am; \
+	fi
 	@if [ -f /usr/include/iconv.h ]; then \
 	    ${REINPLACE_CMD} -e 's!^[[:space:]]*const char .ip = (const char .) .bp!char *ip = *bp!' \
 	    ${WRKSRC}/programs/dtmail/libDtMail/Common/Session.C \
