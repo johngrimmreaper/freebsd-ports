@@ -7430,5 +7430,6 @@ dt/share/palettes/desc.fr_FR.UTF-8
 dt/share/palettes/desc.it_IT.UTF-8
 dt/share/palettes/desc.ja_JP.UTF-8
 etc/man.d/cde.conf
-etc/pam.d/cde.conf
+@sample etc/pam.d/dtlogin.sample
+@sample etc/pam.d/dtsession.sample
 @dir /var/spool/calendar

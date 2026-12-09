@@ -38,6 +38,7 @@ BUILD_DEPENDS=	ksh93:shells/ksh			\
 		autoconf>=2.71:devel/autoconf \
 		autoconf-archive>=0:devel/autoconf-archive
 RUN_DEPENDS=	ksh93:shells/ksh			\
+		unix-selfauth-helper>0:security/unix-selfauth-helper \
 		${LOCALBASE}/bin/fc-cache:x11-fonts/fontconfig \
 		${LOCALBASE}/libdata/pkgconfig/freetype2.pc:print/freetype2 \
 		xrdb:x11/xrdb \
@@ -71,6 +72,7 @@ CONFIGURE_ARGS=	--with-tcl=${LOCALBASE}/lib/tcl8.6 MAKE="gmake" \
 		--enable-spanish \
 		--enable-japanese \
 		--with-cde-config-dir=${DT_PREFIX}/etc \
+		--with-pam-dir=${PREFIX}/etc/pam.d \
 		--disable-dtterm-setuid \
 		--disable-dtappgather-setuid \
 		--disable-dtsession-setuid
@@ -124,8 +126,10 @@ post-patch:
 		s|/etc/dt|${DT_PREFIX}/etc|g'
 
 post-install:
-	@${INSTALL_DATA} ${WRKSRC}/lib/pam/libpam/pam.conf \
-		${STAGEDIR}${PREFIX}/etc/pam.d/cde.conf
+	@${MV} ${STAGEDIR}${PREFIX}/etc/pam.d/dtlogin \
+		${STAGEDIR}${PREFIX}/etc/pam.d/dtlogin.sample
+	@${MV} ${STAGEDIR}${PREFIX}/etc/pam.d/dtsession \
+		${STAGEDIR}${PREFIX}/etc/pam.d/dtsession.sample
 	@${ECHO_CMD} MANPATH /usr/local/dt/share/man >  ${STAGEDIR}/${PREFIX}/etc/man.d/cde.conf
 	@${FIND} ${STAGEDIR}/${DT_PREFIX} -type f -exec ${SH} -c '${STRIP_CMD} {} > /dev/null 2>&1' \;
 	@${FIND} ${STAGEDIR}/${DT_PREFIX} -type f -name '*.bak' -delete
