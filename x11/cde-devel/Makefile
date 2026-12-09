@@ -68,7 +68,11 @@ CONFIGURE_ARGS=	--with-tcl=${LOCALBASE}/lib/tcl8.6 MAKE="gmake" \
 		--enable-italian \
 		--enable-french \
 		--enable-spanish \
-		--enable-japanese
+		--enable-japanese \
+		--with-cde-config-dir=${DT_PREFIX}/etc \
+		--disable-dtterm-setuid \
+		--disable-dtappgather-setuid \
+		--disable-dtsession-setuid
 MAKE_ARGS+=	PERL=${PERL} "LOCAL_LDFLAGS=${LDFLAGS}"
 MAKE_JOBS_UNSAFE=yes
 MAKE_ENV=	MALLOC_CONF=junk:false \
@@ -110,31 +114,13 @@ post-patch:
 		${WRKSRC}/programs/dtksh/ksh93/src/lib/libast/sfio/*.c \
 		${WRKSRC}/programs/dtksh/ksh93/src/lib/libast/string/*.c
 
-# Fix all hardcoded path
-	@${REINPLACE_CMD} -e 's|/usr/bin/perl|${LOCALBASE}/bin/perl|g' \
-		${WRKSRC}/programs/dtinfo/tools/bin/ccdate
-	@${FIND} ${WRKSRC} -type f ! -path doc/common | \
+# Remaining hardcoded paths in resources, examples and legacy source.
+# configure.ac honors GNU_CONFIGURE_PREFIX and --with-cde-config-dir.
+	@${FIND} ${WRKSRC} -type f ! -path doc/common \
+		! -path ${WRKSRC}/configure.ac | \
 		${XARGS} ${REINPLACE_CMD} -e \
 		's|/usr/dt|${DT_PREFIX}|g ; \
 		s|/etc/dt|${DT_PREFIX}/etc|g'
-
-# we need to remove a few LOCALBASE
-	@${REINPLACE_CMD} -e 's|${LOCALBASE}/etc/dtsr|/etc/dtsr|g' -e \
-		's|${LOCALBASE}/etc/dtinfo_start|/etc/dtinfo_start|g' \
-		${WRKSRC}/programs/tttypes/dtinfo_start.ptype \
-		${WRKSRC}/programs/tttypes/dtinfo.ptype
-
-# why redefine exit??
-	@${REINPLACE_CMD} -e '/void exit/d' \
-		${WRKSRC}/lib/tt/bin/tt_type_comp/frozen.mp_types_lex.C
-# (time_t*) NULL is apparently too C-ish
-	@${REINPLACE_CMD} -e 's,(time_t) *NULL,nullptr,' \
-		${WRKSRC}/programs/dtmail/libDtMail/Common/FileShare.C \
-		${WRKSRC}/programs/dtmail/libDtMail/RFC/RFCMailBox.C
-
-# chown is not supported as install as user
-	@${FIND} ${WRKSRC} -type f -name Makefile.am | ${XARGS} \
-	${REINPLACE_CMD} -e '/chown /d; /chgrp /d;'
 
 post-install:
 	@${INSTALL_DATA} ${WRKSRC}/lib/pam/libpam/pam.conf \
