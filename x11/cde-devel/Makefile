@@ -5,7 +5,8 @@ CATEGORIES=	x11
 CPPFLAGS+=	-I${LOCALBASE}/lmdb0/include \
 		 -I${LOCALBASE}/include/freetype2
 LDFLAGS+=	-L${LOCALBASE}/lmdb0/lib
-CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig
+CONFIGURE_ENV+=	PKG_CONFIG_PATH=${LOCALBASE}/lmdb0/libdata/pkgconfig \
+		KSH=${LOCALBASE}/bin/ksh93
 .if !defined(MASTERDIR)
 PKGNAMESUFFIX=	-devel
 .endif
