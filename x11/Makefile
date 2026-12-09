@@ -57,6 +57,7 @@
     SUBDIR += budgie-session
     SUBDIR += cde
     SUBDIR += cde-devel
+    SUBDIR += cde-devel-open-motif
     SUBDIR += chayang
     SUBDIR += cinnamon
     SUBDIR += cinnamon-desktop
