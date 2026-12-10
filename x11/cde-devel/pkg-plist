@@ -6066,6 +6066,7 @@ dt/config/ja_JP.UTF-8/sys.font
 dt/config/ja_JP.UTF-8/sys.resources
 dt/config/ja_JP.UTF-8/sys.session
 dt/config/svc/CDE.lcx
+dt/config/svc/FreeBSD.lcx
 dt/copyright
 dt/examples
 dt/include/Dt/Action.h
